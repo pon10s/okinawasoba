@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>森田元教授の沖縄そばランキング</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Yuji+Mai&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">
+      <span class="title-bowl" id="title-bowl"></span>
+      <span>森田元教授の<br class="title-br">沖縄そばランキング</span>
+    </h1>
+    <p class="site-subtitle">食べ歩いた沖縄そばの記録</p>
+  </header>
+
+  <main class="container">
+    <!-- 並び替え -->
+    <div class="toolbar">
+      <span class="toolbar-label">並び替え：</span>
+      <button class="sort-btn is-active" data-sort="total">総合点順</button>
+      <button class="sort-btn" data-sort="visited">訪問日順</button>
+    </div>
+
+    <p id="shop-count" class="shop-count"></p>
+
+    <!-- ランキング一覧（JSで描画） -->
+    <ol id="ranking-list" class="ranking-list"></ol>
+  </main>
+
+    <!-- 詳細モーダル -->
+  <div id="detail-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="閉じる">×</button>
+      <div id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- 登録・編集フォームモーダル -->
+  <div id="form-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-form-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" data-form-close aria-label="閉じる">×</button>
+      <h2 id="form-title" class="form-title">お店を追加</h2>
+      <form id="shop-form" novalidate>
+        <input type="hidden" id="f-id">
+
+        <label class="field">
+          <span class="field-label">店名 <em class="req">必須</em></span>
+          <input type="text" id="f-name" maxlength="60" autocomplete="off" required>
+        </label>
+
+        <label class="field">
+          <span class="field-label">場所（市）</span>
+          <select id="f-area"></select>
+        </label>
+        <label class="field" id="f-area-other-wrap" hidden>
+          <span class="field-label">その他（市町村を手入力）</span>
+          <input type="text" id="f-area-other" maxlength="40" autocomplete="off">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Googleマップのリンク</span>
+          <input type="url" id="f-map" placeholder="https://..." autocomplete="off">
+        </label>
+
+        <label class="field">
+          <span class="field-label">訪問日</span>
+          <input type="date" id="f-date">
+        </label>
+
+        <label class="field">
+          <span class="field-label">ひとことコメント</span>
+          <textarea id="f-comment" rows="2" maxlength="200"></textarea>
+        </label>
+
+        <label class="field field-check">
+          <input type="checkbox" id="f-revisit">
+          <span>また行きたい</span>
+        </label>
+
+        <fieldset class="scores-field">
+          <legend>麺・肉・スープ（3つとも入力、または3つとも空）</legend>
+          <div class="score-inputs">
+            <label><span>麺</span><input type="number" id="f-noodle" min="0" max="10" inputmode="numeric"></label>
+            <label><span>肉</span><input type="number" id="f-meat" min="0" max="10" inputmode="numeric"></label>
+            <label><span>スープ</span><input type="number" id="f-soup" min="0" max="10" inputmode="numeric"></label>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span class="field-label">総合点 <em class="req">必須</em> <span id="f-total-hint" class="field-hint"></span></span>
+          <input type="number" id="f-total" min="0" max="30" inputmode="numeric" required>
+        </label>
+
+        <p id="form-error" class="form-error" hidden></p>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-form-close>キャンセル</button>
+          <button type="submit" class="btn btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 確認ダイアログ -->
+  <div id="confirm-modal" class="modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card confirm-card" role="dialog" aria-modal="true">
+      <p id="confirm-message" class="confirm-message"></p>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" id="confirm-cancel">キャンセル</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok">削除する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新規追加ボタン（FAB） -->
+  <button id="fab-add" class="fab" aria-label="お店を追加">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6Z"/></svg>
+  </button>
+
+  <footer class="site-footer">
+    <div class="backup-bar">
+      <button type="button" class="backup-btn" id="export-btn">バックアップを書き出す</button>
+      <span class="backup-sep">/</span>
+      <button type="button" class="backup-btn" id="import-btn">読み込む</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+    <p>森田元教授専用 / 沖縄そばランキング</p>
+  </footer>
+
+  <script src="data/sample.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

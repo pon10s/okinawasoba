@@ -1,0 +1,585 @@
+/* style.css — DESIGN.md準拠＋今どきのオシャレ版
+   沖縄そばの温かい配色／丸ゴシック字体／グラデーション・半透明・コンパクト表示 */
+
+:root {
+  --color-main: #C8702D;     /* かつお出汁の茶色 */
+  --color-accent: #E8A33D;   /* 紅生姜・島とうがらしの明るい色 */
+  --color-bg: #FBF6EE;       /* 生成り・器の白 */
+  --color-text: #3A2E25;     /* こげ茶 */
+  --color-gold: #D4AF37;     /* 1位の金 */
+  --radius: 16px;
+  --shadow: 0 6px 18px rgba(120, 72, 28, 0.10);
+  --shadow-soft: 0 2px 8px rgba(120, 72, 28, 0.07);
+}
+
+* { box-sizing: border-box; }
+
+/* hidden 属性は常に効かせる（.field 等の display 指定に負けないように） */
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "M PLUS Rounded 1c", system-ui, "Hiragino Maru Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.7;
+  /* やわらかいグラデーション背景 */
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #FFF3DF 0%, rgba(255,243,223,0) 60%),
+    linear-gradient(180deg, #FBF6EE 0%, #F6EDDD 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* ===== ヘッダー ===== */
+.site-header {
+  text-align: center;
+  padding: 30px 16px 26px;
+  color: #fff;
+  background: linear-gradient(135deg, #E8A33D 0%, #C8702D 55%, #A85620 100%);
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 8px 24px rgba(168, 86, 32, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+.site-header::after {
+  /* 上部のつや（光沢） */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0));
+  pointer-events: none;
+}
+.site-title {
+  margin: 0;
+  /* 筆で殴り書いたような勢いのある筆文字 */
+  font-family: "Yuji Mai", "Zen Maru Gothic", serif;
+  font-weight: 400;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 6px rgba(90, 45, 12, 0.30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.title-bowl { flex: none; filter: drop-shadow(0 2px 4px rgba(90,45,12,0.25)); }
+.title-br { display: none; }
+.site-subtitle { margin: 8px 0 0; opacity: 0.92; font-size: 0.92rem; font-weight: 500; }
+
+/* ===== レイアウト ===== */
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 14px 48px;
+}
+
+/* ===== 並び替えツールバー（ガラス風で上部に固定） ===== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-soft);
+  width: fit-content;
+}
+.toolbar-label { font-size: 0.85rem; opacity: 0.7; padding-left: 6px; }
+.sort-btn {
+  border: none;
+  background: transparent;
+  color: var(--color-main);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.sort-btn:hover { background: rgba(200, 112, 45, 0.10); }
+.sort-btn.is-active {
+  color: #fff;
+  background: linear-gradient(135deg, #E8A33D, #C8702D);
+  box-shadow: 0 3px 10px rgba(200, 112, 45, 0.35);
+}
+
+/* 件数表示 */
+.shop-count {
+  margin: 0 0 10px 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-main);
+  opacity: 0.7;
+}
+
+/* 0件のときの案内 */
+.empty-state {
+  list-style: none;
+  text-align: center;
+  padding: 48px 20px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+.empty-bowl { margin-bottom: 10px; line-height: 0; }
+.empty-bowl .bowl-svg { filter: drop-shadow(0 2px 4px rgba(120, 72, 28, 0.18)); }
+.empty-title { margin: 0 0 8px; font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 1.1rem; }
+.empty-text { margin: 0; font-size: 0.9rem; opacity: 0.7; line-height: 1.7; }
+
+/* ===== ランキング一覧（コンパクト・150件想定） ===== */
+.ranking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shop-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: 40px 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  position: relative;
+}
+.shop-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* 上位3位はほんのり色づけ */
+.shop-card.is-rank1 { background: linear-gradient(135deg, rgba(255,247,224,0.95), rgba(255,236,196,0.85)); border-color: rgba(224,169,59,0.5); }
+.shop-card.is-rank2 { background: linear-gradient(135deg, rgba(247,249,251,0.95), rgba(231,236,241,0.85)); border-color: rgba(185,194,204,0.5); }
+.shop-card.is-rank3 { background: linear-gradient(135deg, rgba(250,238,224,0.95), rgba(241,217,191,0.85)); border-color: rgba(205,142,84,0.5); }
+
+/* ランクバッジ：1〜3位はメダル、4位以下は●番号 */
+.rank-badge {
+  width: 40px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.medal { display: block; filter: drop-shadow(0 2px 3px rgba(120,72,28,0.25)); }
+.rank-num {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #B08A63;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(200, 112, 45, 0.08);
+}
+/* 3桁（100位以上）は数字を小さく */
+.rank-num.is-big { font-size: 0.72rem; letter-spacing: -0.5px; }
+
+/* また行きたい：カード右上角の★（控えめな薄い色・少し大きめ） */
+.shop-card > .revisit-star {
+  position: absolute;
+  top: 6px;
+  right: 9px;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: rgba(232, 163, 61, 0.4);
+  pointer-events: none;
+}
+
+.shop-info { min-width: 0; }
+.shop-name {
+  margin: 0;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shop-meta { margin: 1px 0 0; font-size: 0.78rem; opacity: 0.65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 麺・肉・スープの点数（総合点の左に縦3行で積む。高さを増やさない） */
+.shop-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  align-items: stretch;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.chip-label { opacity: 0.55; }
+.chip-val {
+  font-weight: 700;
+  color: #E0A86B; /* 薄めのオレンジ（総合点を目立たせるため控えめに） */
+  font-variant-numeric: tabular-nums;
+  min-width: 14px;
+  text-align: right;
+}
+
+.shop-total {
+  text-align: center;
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  margin-left: 10px; /* 麺/肉/スープとの間隔を広げる */
+}
+.total-num {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #E8A33D, #C8702D);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.total-max { font-size: 0.72rem; opacity: 0.5; }
+
+/* ===== 詳細モーダル ===== */
+.modal { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 20; }
+.modal[hidden] { display: none; }
+.modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(58, 35, 14, 0.40);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.modal-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 22px;
+  max-width: 460px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 26px;
+  box-shadow: 0 20px 50px rgba(58, 35, 14, 0.30);
+  animation: pop 0.18s ease;
+}
+@keyframes pop { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-close {
+  position: absolute;
+  top: 12px; right: 14px;
+  border: none; background: rgba(200,112,45,0.08);
+  width: 34px; height: 34px; border-radius: 50%;
+  font-size: 1.4rem; line-height: 1;
+  cursor: pointer; color: var(--color-main);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s ease;
+}
+.modal-close:hover { background: rgba(200,112,45,0.16); }
+
+.detail-name {
+  margin: 0 32px 4px 0;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+}
+.detail-meta { margin: 0 0 6px; font-size: 0.88rem; opacity: 0.7; }
+
+/* 住所の下のGoogleマップリンク */
+.detail-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-main);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(200, 112, 45, 0.10);
+  transition: background 0.15s ease;
+}
+.detail-map-link:hover { background: rgba(200, 112, 45, 0.18); }
+.detail-map-link svg { flex: none; }
+.detail-comment {
+  background: linear-gradient(135deg, rgba(255,243,223,0.9), rgba(252,238,215,0.7));
+  border-radius: 14px;
+  padding: 13px 15px;
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+}
+
+.detail-noscore { font-size: 0.88rem; opacity: 0.55; margin: 4px 0 8px; }
+.score-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+.score-label { width: 56px; font-size: 0.95rem; font-weight: 500; }
+.score-bar-wrap { flex: 1; background: rgba(120,72,28,0.10); border-radius: 999px; height: 12px; overflow: hidden; }
+.score-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F0B85A, #C8702D);
+  transition: width 0.4s ease;
+}
+.score-val { width: 56px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 500; }
+
+.detail-total {
+  margin-top: 18px; padding-top: 16px; border-top: 1px dashed rgba(120,72,28,0.25);
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+.detail-total > span:first-child { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; }
+.detail-total .total-num { font-size: 2.1rem; }
+/* 詳細フッター（訪問日＋右下の共有ボタン） */
+.detail-foot {
+  margin-top: 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.detail-extra { margin: 0; font-size: 0.9rem; opacity: 0.85; }
+.share-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #E8A33D, #C8702D);
+  box-shadow: 0 3px 10px rgba(200, 112, 45, 0.35);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.share-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(200, 112, 45, 0.45); }
+.share-btn:active { transform: translateY(0); }
+
+/* トースト通知 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(58, 35, 14, 0.92);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 11px 20px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(58, 35, 14, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 50;
+}
+.toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+/* 詳細画面の「また行きたい」：ボタンに見えないよう★付きラベルに */
+.revisit-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #B8860B; /* 落ち着いた金茶 */
+}
+.revisit-mark .revisit-star {
+  color: var(--color-gold);
+  font-size: 0.95rem;
+  text-shadow: 0 1px 2px rgba(160, 120, 30, 0.35);
+}
+
+/* ===== フッター ===== */
+.site-footer {
+  text-align: center;
+  padding: 20px 16px 90px; /* 下はFABと重ならない余白 */
+  font-size: 0.78rem;
+}
+.site-footer > p { opacity: 0.5; margin: 10px 0 0; }
+.backup-bar { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.backup-btn {
+  border: none;
+  background: none;
+  color: var(--color-main);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.backup-btn:hover { background: rgba(200, 112, 45, 0.08); }
+.backup-sep { opacity: 0.4; }
+
+/* ===== 詳細モーダル内：編集・削除ボタン ===== */
+.detail-foot-left { display: flex; gap: 8px; }
+.icon-btn {
+  border: 1.5px solid rgba(120, 72, 28, 0.25);
+  background: #fff;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.icon-btn:hover { background: rgba(120, 72, 28, 0.06); }
+.icon-btn-danger { color: #C0392B; border-color: rgba(192, 57, 43, 0.3); }
+.icon-btn-danger:hover { background: rgba(192, 57, 43, 0.07); }
+
+/* ===== FAB（新規追加ボタン） ===== */
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #E8A33D, #C8702D);
+  box-shadow: 0 8px 22px rgba(200, 112, 45, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.fab:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 28px rgba(200, 112, 45, 0.55); }
+.fab:active { transform: scale(0.96); }
+
+/* ===== 登録・編集フォーム ===== */
+.form-title {
+  margin: 0 32px 16px 0;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+}
+.field { display: block; margin-bottom: 14px; }
+.field-label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; opacity: 0.85; }
+.field-label .req { font-style: normal; font-size: 0.7rem; color: #fff; background: var(--color-accent); padding: 1px 7px; border-radius: 999px; margin-left: 4px; }
+.field-hint { font-weight: 500; font-size: 0.75rem; opacity: 0.6; }
+.field input[type="text"],
+.field input[type="url"],
+.field input[type="date"],
+.field input[type="number"],
+.field select,
+.field textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-text);
+  padding: 10px 12px;
+  border: 1.5px solid rgba(120, 72, 28, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(232, 163, 61, 0.18);
+}
+.field textarea { resize: vertical; }
+.field-check { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.95rem; }
+.field-check input { width: 20px; height: 20px; accent-color: var(--color-main); }
+
+.scores-field {
+  border: 1.5px dashed rgba(120, 72, 28, 0.25);
+  border-radius: 14px;
+  padding: 12px 14px 14px;
+  margin: 0 0 14px;
+}
+.scores-field legend { font-size: 0.8rem; font-weight: 700; opacity: 0.75; padding: 0 6px; }
+.score-inputs { display: flex; gap: 10px; }
+.score-inputs label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 700; opacity: 0.8; }
+.score-inputs input { width: 100%; }
+
+#f-total.is-auto { background: rgba(200, 112, 45, 0.10); border-style: dashed; font-weight: 700; }
+
+.form-error {
+  background: rgba(192, 57, 43, 0.10);
+  color: #C0392B;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 0 0 12px;
+}
+
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+.btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 11px 22px;
+  border-radius: 999px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
+}
+.btn-primary { color: #fff; background: linear-gradient(135deg, #E8A33D, #C8702D); box-shadow: 0 3px 10px rgba(200, 112, 45, 0.35); }
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-ghost { color: var(--color-text); background: rgba(120, 72, 28, 0.08); }
+.btn-ghost:hover { background: rgba(120, 72, 28, 0.14); }
+.btn-danger { color: #fff; background: linear-gradient(135deg, #E05B4A, #C0392B); box-shadow: 0 3px 10px rgba(192, 57, 43, 0.3); }
+
+/* 確認ダイアログ */
+.confirm-card { max-width: 360px; text-align: center; }
+.confirm-message { font-size: 1.05rem; font-weight: 700; margin: 6px 0 20px; line-height: 1.6; }
+.confirm-card .form-actions { justify-content: center; }
+
+/* ===== スマホ対応 ===== */
+@media (max-width: 480px) {
+  .site-title { font-size: 1.4rem; }
+  .container { padding: 16px 10px 40px; }
+  .shop-card { grid-template-columns: 36px 1fr auto auto; gap: 8px; padding: 9px 11px; }
+  .shop-scores .chip { font-size: 0.66rem; }
+  .rank-badge { width: 36px; }
+  .medal { width: 34px; height: 41px; }
+  .shop-name { font-size: 1rem; }
+  .total-num { font-size: 1.3rem; }
+  /* 編集・削除・共有が窮屈なら折り返す */
+  .detail-foot { flex-wrap: wrap; }
+  .icon-btn { padding: 8px 12px; }
+}
